@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Birthday Surprise for Sumit</title>
+<style>
+:root{--pink:#ff5d9e;--purple:#8067ff;--ink:#342344}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);overflow-x:hidden;background:linear-gradient(135deg,#fff0f6,#f0edff 55%,#e8fbff)}
+main{min-height:100vh;display:grid;place-items:center;padding:24px;position:relative;overflow:hidden}
+.card{width:min(520px,100%);background:#ffffffd9;backdrop-filter:blur(12px);border:1px solid #fff;border-radius:28px;padding:30px 24px;text-align:center;box-shadow:0 20px 70px #8a5ba52b;position:relative;z-index:2}
+h1{font-size:clamp(2rem,8vw,3.2rem);line-height:1.05;margin:10px 0;color:#e84f91}
+h2{margin:8px 0 14px;font-size:1.55rem}p{line-height:1.6;color:#66566f}
+button{border:0;border-radius:999px;padding:14px 23px;margin:8px;background:linear-gradient(100deg,var(--pink),var(--purple));color:white;font-weight:700;font-size:1rem;cursor:pointer;box-shadow:0 8px 20px #a56ab544}
+button:active{transform:scale(.97)}.hidden{display:none}.emoji{font-size:3rem}.small{font-size:.9rem}.cake{font-size:5rem;animation:bob 1.8s infinite ease-in-out}
+#balloons{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.balloon{position:absolute;bottom:-120px;font-size:48px;animation:rise 8s linear infinite}
+@keyframes rise{to{transform:translateY(-120vh) rotate(18deg);opacity:.1}}
+@keyframes bob{50%{transform:translateY(-9px)}}
+.confetti{position:fixed;top:-20px;z-index:5;pointer-events:none;animation:fall 3.8s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.2}}
+.envelope{font-size:5rem;cursor:pointer;display:inline-block;transition:.3s}.envelope:hover{transform:translateY(-7px) rotate(-4deg)}
+.letter{background:#fff8fc;border:1px dashed #f4a6c8;border-radius:18px;padding:18px;text-align:left;margin-top:14px}
+footer{margin-top:20px;color:#9b8ba4;font-size:.78rem}
+</style>
+</head>
+<body>
+<div id="balloons"></div>
+<main>
+<section class="card">
+ <section id="s1">
+  <div class="emoji">🎁✨💗</div>
+  <p class="small">A tiny surprise made just for you</p>
+  <h1>Hey, Sumit!</h1>
+  <p>Someone has prepared a little birthday adventure for you...</p>
+  <button onclick="next(2)">Open your surprise 💌</button>
+ </section>
+ <section id="s2" class="hidden">
+  <div class="emoji">🎈🎈🎈</div><h2>Pop the balloons!</h2>
+  <p>Tap all three balloons to unlock the next surprise.</p>
+  <div id="pops" style="font-size:3rem;display:flex;justify-content:center;gap:18px">
+   <span onclick="pop(this)">🎈</span><span onclick="pop(this)">🎈</span><span onclick="pop(this)">🎈</span>
+  </div><p id="count" class="small">0 / 3 popped</p>
+  <button id="next2" class="hidden" onclick="next(3)">Continue ✨</button>
+ </section>
+ <section id="s3" class="hidden">
+  <div class="cake">🎂</div><h2>Happy Birthday, Sumit!</h2>
+  <p>Make a wish, close your eyes, and blow out the candles! 🕯️</p>
+  <button onclick="celebrate()">Make a wish ✨</button>
+  <button id="next3" class="hidden" onclick="next(4)">One last surprise 💌</button>
+ </section>
+ <section id="s4" class="hidden">
+  <div class="envelope" onclick="document.getElementById('letter').classList.toggle('hidden')">💌</div>
+  <h2>A little note for you</h2><p>Tap the envelope to open your letter.</p>
+  <div id="letter" class="letter hidden">
+   <p><strong>Dear Sumit,</strong></p>
+   <p>Wishing you a day full of smiles, laughter, sweet memories and all the happiness you deserve. May this new year of your life bring you wonderful surprises and beautiful moments.</p>
+   <p>Keep smiling and keep shining. Have the happiest birthday! 🎂💖</p>
+   <p style="text-align:right"><strong>— From Sumit ❤️</strong></p>
+  </div>
+  <button onclick="restart()">Replay the surprise ↻</button>
+ </section>
+ <footer>Made with 💗 just for your special day</footer>
+</section>
+</main>
+<script>
+let popped=0;
+function next(n){document.querySelectorAll('.card>section').forEach(x=>x.classList.add('hidden'));document.getElementById('s'+n).classList.remove('hidden')}
+function pop(el){if(el.dataset.done)return;el.dataset.done='1';el.textContent='✨';popped++;document.getElementById('count').textContent=popped+' / 3 popped';if(popped===3)document.getElementById('next2').classList.remove('hidden')}
+function confetti(){const emojis=['🎉','💖','✨','🎊','🌸'];for(let i=0;i<34;i++){let e=document.createElement('span');e.className='confetti';e.textContent=emojis[Math.floor(Math.random()*emojis.length)];e.style.left=Math.random()*100+'vw';e.style.animationDelay=Math.random()*.8+'s';e.style.fontSize=(18+Math.random()*22)+'px';document.body.appendChild(e);setTimeout(()=>e.remove(),5000)}}
+function celebrate(){confetti();document.getElementById('next3').classList.remove('hidden')}
+function restart(){popped=0;document.querySelectorAll('#pops span').forEach(x=>{x.textContent='🎈';delete x.dataset.done});document.getElementById('count').textContent='0 / 3 popped';document.getElementById('next2').classList.add('hidden');document.getElementById('next3').classList.add('hidden');document.getElementById('letter').classList.add('hidden');next(1)}
+const b=document.getElementById('balloons');for(let i=0;i<12;i++){let x=document.createElement('span');x.className='balloon';x.textContent=['🎈','💗','🎈'][i%3];x.style.left=Math.random()*100+'%';x.style.animationDelay=(Math.random()*8)+'s';x.style.animationDuration=(7+Math.random()*6)+'s';b.appendChild(x)}
+</script>
+</body></html>
